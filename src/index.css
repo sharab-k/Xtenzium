@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "./styles/crm-theme.css";
+
+/*
+  This stylesheet used to be the marketing site's — 900 lines of navbar,
+  hero, glass panels, a custom cursor, two Google font families, and a
+  light/dark variable set. The marketing site is the Astro app in web/
+  now; this bundle is only the CRM and the admin portal, and neither used
+  any of it. The CRM has its own token layer (crm-theme.css) and loads its
+  own fonts; the admin portal is inline-styled.
+
+  What remains is the one rule both still need.
+*/
+
+/* MUST live in @layer base. Unlayered rules beat every layered one
+   regardless of specificity, and Tailwind's utilities live in
+   @layer utilities — so an unlayered `* { margin: 0; padding: 0 }`
+   silently cancels every margin and padding utility in the app. */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    /* A neutral, explicit ground. The CRM paints its own over this; the
+       admin portal paints its own inline. Nothing should ever see it,
+       but a transparent body borrows whatever the host paints. */
+    background: #100D0B;
+    color: #F2EDE7;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
