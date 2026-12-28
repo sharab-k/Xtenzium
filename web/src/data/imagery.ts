@@ -1,34 +1,10 @@
 /**
  * Full-bleed imagery.
  *
- * Generated brand art, one motif per subject. `scripts/make-art.mjs`
- * renders these from the same routing language as the hero canvas —
- * carbon ground, copper geometry, seeded so a filename always produces
- * the same image and the build stays reproducible.
- *
- * ── Why there are no photographs here any more ─────────────────────
- *
- * Every slot used to carry a hotlinked Unsplash photo painted over the
- * art, treated with a copper duotone strong enough to replace the hue
- * outright. Three problems, and they compounded:
- *
- *  - The photographs were generic stock — as the previous version of
- *    this file said in its own comment, "generic stock in green, blue
- *    and grey", which "untreated look pasted onto the brand". The
- *    duotone existed to hide that, and hid the subject along with it.
- *  - An agency whose whole argument is that it builds the board should
- *    not illustrate that claim with a stock photograph of somebody
- *    else's board. Anyone who would be impressed by the claim is
- *    exactly the person who can tell.
- *  - They were hotlinked, which the same comment flagged as "fine for
- *    staging; not something to ship" — a third-party request on every
- *    page view, sitting on the largest contentful paint.
- *
- * The art answers all three. It is on-brand by construction, self-hosted,
- * and 93 KB for the whole set. Photography can come back the day there
- * are real photographs of real work: add `photo` and `photoSmall` to a
- * slot and BleedImage layers it over the art again, with the art as the
- * fallback ground it was always designed to be.
+ * Service slots carry self-hosted photographs (public/photos, sources in
+ * ./photo-credits.md) over the generated art, which stays as the fallback
+ * ground. Statement panels and page headers use the art alone;
+ * `scripts/make-art.mjs` renders it.
  */
 
 export interface Imagery {
@@ -71,15 +47,12 @@ export const imagery = {
  *   marketing    concentric reach from a point
  *   support      signal traces, read as uptime rather than as circuitry
  */
-export const serviceImagery: Record<string, Imagery> = {
-  development: { art: '/art/service-development.svg', alt: '' },
-  design: { art: '/art/service-design.svg', alt: '' },
-  iot: { art: '/art/service-iot.svg', alt: '' },
-  automation: { art: '/art/service-automation.svg', alt: '' },
-  consultancy: { art: '/art/service-consultancy.svg', alt: '' },
-  marketing: { art: '/art/service-marketing.svg', alt: '' },
-  support: { art: '/art/service-support.svg', alt: '' },
-};
+export const serviceImagery: Record<string, Imagery> = Object.fromEntries(
+  ['development', 'design', 'iot', 'automation', 'consultancy', 'marketing', 'support'].map((slug) => [
+    slug,
+    { art: `/art/service-${slug}.svg`, photo: `/photos/service-${slug}.jpg`, alt: '' },
+  ]),
+);
 
 export function serviceImage(slug: string): Imagery {
   return serviceImagery[slug] ?? { art: '/art/statement-duality.svg', alt: '' };

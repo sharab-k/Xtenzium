@@ -22,12 +22,12 @@ const { eyebrow, heading, items } = Astro.props;
         <section data-stack-card class="sticky top-[8vh] pb-5 md:top-[10vh]">
           <div
             data-stack-inner
-            class="relative grid min-h-[19rem] overflow-hidden rounded-card border border-white/10 bg-carbon md:min-h-[26rem] md:grid-cols-2"
+            class="relative grid min-h-[28rem] overflow-hidden rounded-card border border-white/10 bg-carbon md:min-h-[26rem] md:grid-cols-2"
           >
             {/* Text first in the DOM but painted over the art on mobile,
                 where the card is one column and the image sits behind
                 everything. The scrim below is what makes that legible —
-                `scrim="left"` is a horizontal gradient built for the
+                `scrim="split"` is a horizontal gradient built for the
                 desktop split, and on a portrait card it puts its darkness
                 down the side rather than under the words. */}
             <div class="relative z-20 flex flex-col justify-end p-7 md:justify-center md:p-12">
@@ -42,15 +42,15 @@ const { eyebrow, heading, items } = Astro.props;
 
             <span
               aria-hidden="true"
-              class="absolute inset-0 z-10 bg-gradient-to-t from-carbon via-carbon/85 to-carbon/25 md:hidden"
+              class="absolute inset-0 z-10 bg-gradient-to-t from-carbon from-20% via-carbon/80 via-55% to-transparent md:hidden"
             />
 
             <ParallaxImage
               src={item.image}
-              alt={item.title}
+              alt=""
               strength={12}
               scrim="left"
-              class="absolute inset-0 h-full w-full md:relative md:inset-auto"
+              class="!absolute inset-0 h-full w-full md:!relative md:inset-auto"
             />
           </div>
         </section>

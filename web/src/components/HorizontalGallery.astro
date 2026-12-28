@@ -43,7 +43,7 @@ const { eyebrow, heading, items } = Astro.props;
             class="group relative flex h-[23rem] w-[19rem] flex-none snap-start flex-col justify-end overflow-hidden rounded-card border border-white/10 md:h-[25rem] md:w-[23rem]"
           >
             {item.image && (
-              <BleedImage image={item.image} scrim="soft" class="!absolute" />
+              <BleedImage image={item.image} scrim="card" class="!absolute" />
             )}
 
             <span class="absolute left-5 top-5 z-10 rounded-pill border border-white/25 bg-black/30 px-3 py-1.5 font-mono text-[11px] text-white/80 backdrop-blur-sm">

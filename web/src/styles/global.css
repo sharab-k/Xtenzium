@@ -296,3 +296,9 @@ html.lenis, html.lenis body { height: auto; }
     border-color: color-mix(in srgb, var(--color-copper) 55%, transparent);
   }
 }
+
+/* One grade for every photograph, so unrelated shots read as a set: a little
+   muted and darkened, with a warm lean toward the copper. */
+.photo-grade {
+  filter: saturate(0.72) sepia(0.14) brightness(0.86) contrast(1.06);
+}

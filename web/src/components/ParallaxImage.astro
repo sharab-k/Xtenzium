@@ -12,7 +12,7 @@ interface Props {
   /** Percent of height travelled across a full pass. */
   strength?: number;
   /** Darkens the image so type stays legible on top. */
-  scrim?: 'none' | 'bottom' | 'left' | 'full';
+  scrim?: 'none' | 'bottom' | 'left' | 'split' | 'full';
   class?: string;
   loading?: 'lazy' | 'eager';
   /** Placeholder label — dev aid, hidden once src is set. */
@@ -32,6 +32,8 @@ const scrims: Record<string, string> = {
   none: '',
   bottom: 'bg-gradient-to-t from-carbon via-carbon/45 to-transparent',
   left: 'bg-gradient-to-r from-carbon via-carbon/70 to-transparent',
+  // Side fade for a two-column card; on phones the card supplies its own.
+  split: 'hidden md:block bg-gradient-to-r from-carbon via-carbon/70 to-transparent',
   full: 'bg-carbon/45',
 };
 ---
@@ -49,7 +51,7 @@ const scrims: Record<string, string> = {
         alt={alt}
         loading={loading}
         decoding="async"
-        class="h-full w-full object-cover"
+        class:list={['h-full w-full object-cover', src.startsWith('/photos/') && 'photo-grade']}
       />
     ) : (
       <div
